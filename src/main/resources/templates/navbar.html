@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html xmlns:th="https://www.thymeleaf.org">
+<head>
+<meta charset="ISO-8859-1">
+<title>Header</title>
+<!-- Latest compiled and minified CSS -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<!-- Latest compiled JavaScript -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<style>
+    .search-form {
+        position: fixed;
+        top: 10px;
+        right: 300px;
+        z-index: 9999;
+    }
+    .search-btn {
+        background-color: #28a745;
+        color: #fff;
+        border-color: #28a745;
+        transition: background-color 0.3s ease;
+    }
+    .search-btn:hover {
+        background-color: #218838;
+        border-color: #1e7e34;
+    }
+</style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-sm navbar-dark bg-success">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="javascript:void(0)">TIC</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mynavbar">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="mynavbar">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item"><a class="nav-link" href="/home">Home</a></li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="navbarDropdownBook" role="button" data-bs-toggle="dropdown" aria-expanded="false">Books</a>
+                        <ul class="dropdown-menu" aria-labelledby="navbarDropdownBook">
+                            <li><a class="dropdown-item" href="/addbook">AddBook</a></li>
+                            <li><a class="dropdown-item" href="/listbook">BookList</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="navbarDropdownMember" role="button" data-bs-toggle="dropdown" aria-expanded="false">Issues</a>
+                        <ul class="dropdown-menu" aria-labelledby="navbarDropdownMember">
+                            <li><a class="dropdown-item" href="/issuebook">IssueBook</a></li>
+                            <li><a class="dropdown-item" href="/issuelist">IssueList</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="navbarDropdownMember" role="button" data-bs-toggle="dropdown" aria-expanded="false">Members</a>
+                        <ul class="dropdown-menu" aria-labelledby="navbarDropdownMember">
+                            <li><a class="dropdown-item" href="/addmember">AddMember</a></li>
+                            <li><a class="dropdown-item" href="/memberlist">MemberList</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item"><a class="nav-link" href="/returnlist">ReturnList</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/search">Search</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/profile">Profile</a></li>
+                    <li class="nav-item" th:if="${session.validuser.role == 'ADMIN'}">
+                        <a class="nav-link" href="/userRequest">UserRequest</a>
+                    </li>
+                </ul>
+               
+                <form action="/logout" class="d-flex">
+                    <h4 class="fs-4 text-center" style="color: rgb(255, 255, 255)">Mr:[[${session.validuser.role}]]</h4>
+                    &nbsp;&nbsp;&nbsp;
+                    <button class="btn btn-primary" type="submit">logout</button>
+                </form>
+            </div>
+        </div>
+    </nav>
+</body>
+</html>

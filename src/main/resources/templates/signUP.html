@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html xmlns:th = "http://www.thymeleaf.org">
+<head>
+<meta charset="ISO-8859-1">
+<title>signUP</title>
+ <!-- Font Icon -->
+    <link rel="stylesheet" href="fonts/material-icon/css/material-design-iconic-font.min.css">
+
+    <!-- Main css -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+     <!-- Sign up form -->
+        <section class="signup">
+            <div class="container">
+                <div class="signup-content">
+                    <div class="signup-form">
+                    
+                        <h2 class="form-title" align="center">Sign up</h2>
+                        
+               <div th:if="${session.message}"
+               		th:classappend="${session.message}"
+               		role="alert">
+               		
+               		
+               		<p th:text= "${session.message}" style="color:red"></p>
+               		<!-- <th:block th:if="${#session.removeAttribute(message)}"></th:block> -->
+                   
+               </div>
+                        
+                     <form action ="/signedup" method="POST" th:object="${user}" 
+                     	   class="register-form" id="register-form" 
+                     	   onsubmit="return validateForm()">
+                            <div class="form-group">
+                                <label for="firstName"><i class="zmdi zmdi-account material-icons-name"></i></label>
+                                <input type="text" name="first_name" id="firstName" placeholder="firstName" required/>
+                                <span id="nameError" class="error"></span><br>
+                            </div>
+                            <div class="form-group">
+                                <label for="lastName"><i class="zmdi zmdi-account material-icons-name"></i></label>
+                                <input type="text" name="last_name" id="lastName" placeholder="lastName" required/>
+                            </div>
+                            <div class="form-group">
+                                <label for="number"><i class="zmdi zmdi-account material-icons-name"></i></label>
+                                <input type="number" name="phone" id="number" placeholder="PhoneNumber" required/>
+                                <span id="numberError" class="error"></span><br>
+                            </div>
+                            <div class="form-group">
+                                <label for="email"><i class="zmdi zmdi-email"></i></label>
+                                <input type="email" name="email" id="email" placeholder="YourEmail" required/>
+                            </div>
+                            <div class="form-group">
+                                <label for="username"><i class="zmdi zmdi-account material-icons-name"></i></label>
+                                <input type="text" name="username" id="userName" placeholder="username" required/>
+                            </div>
+                            <div class="form-group">
+                                <label for="pass"><i class="zmdi zmdi-lock"></i></label>
+                                <input type="password" name="password" id="password" placeholder="Password" required/>
+                            </div>
+                            <div class="form-group">
+                                <label for="re-pass"><i class="zmdi zmdi-lock-outline"></i></label>
+                                <input type="password" name="re_pass" id="re_pass" placeholder="Repeat your password" required/>
+                                <span id="passwordError" class="error"></span><br>
+                            </div>
+                            <div class="form-group">
+                                <input type="checkbox" name="agreeCheckbox" id="agreeCheckbox" class="agree-term" />
+                                <label for="agreeCheckbox" class="label-agree-term"><span><span></span></span>I agree all statements in  <a href="#" class="term-service">Terms of service</a></label>
+                            </div>
+                            <div class="form-group form-button">
+                                <input type="submit" name="signup" id="signup" class="form-submit" value="Register"/>
+                            </div>
+                        </form>
+   <script>
+        function validateForm() {
+            var firstName = document.getElementById("firstName").value;
+            var phoneNumber = document.getElementById("number").value;
+            var nameErrorr = document.getElementById("nameError");
+            var numberErrorr = document.getElementById("numberError");
+            var valid = true;
+
+            // Name validation
+            if (!/^[a-zA-Z\s]{3,9}$/.test(firstName)) {
+                nameErrorr.textContent = "Please enter a valid name.";
+                valid = false;
+            } else {
+                nameErrorr.textContent = "";
+            }
+            
+            // Number validation
+            if (!/^\d{10}$/.test(phoneNumber)) {
+                numberErrorr.textContent = "Please enter a valid number.";
+                valid = false;
+            } else {
+                numberErrorr.textContent = "";
+            }
+       
+            //confirm password
+        	 var username = document.getElementById("userName").value;
+             var password = document.getElementById("password").value;
+             var confirmPassword = document.getElementById("re_pass").value;
+             var passwordError = document.getElementById("passwordError");
+
+             if (username.trim() === "") {
+                 alert("Username cannot be empty.");
+                 return false;
+             }
+
+             if (password.trim() === "") {
+                 alert("Password cannot be empty.");
+                 return false;
+             }
+
+             if (password.length < 8) {
+                 passwordError.textContent = "Password must be at least 8 characters long.";
+                 return false;
+             }
+
+             if (password !== confirmPassword) {
+                 passwordError.textContent = "Passwords do not match.";
+                 return false;
+             }
+
+             
+             var agreeCheckbox1 = document.getElementById("agreeCheckbox");
+
+
+             if (!agreeCheckbox1.checked) {
+                 alert("You must agree to the terms and conditions to proceed.");
+                 return false;
+             }
+
+             // If all validations pass, return true to submit the form
+             return true;
+         }
+    </script>
+                    </div>
+                    <div class="signup-image">
+                    <h2 align="center">Library Management System</h2>
+                        <figure><img src="images/signup-image.jpg" alt="sing up image"></figure>
+                        <a href="/" class="signup-image-link">I am already member</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+</body>
+</html>

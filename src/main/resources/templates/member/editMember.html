@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html xmlns:th="https://www.thymeleaf.org">
+<head>
+<meta charset="ISO-8859-1">
+<title>Member Edit</title>
+<link
+	href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+	rel="stylesheet">
+<!-- Latest compiled JavaScript -->
+<script
+	src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</head>
+<body>
+	<div class="container-fluid">
+		<div class="card">
+			<div class="card-header text-center text-while bg-primary">
+				<h5>Member Edit Form</h5>
+			</div>
+			<div class="card-body">
+				<form action="/member/update" method="post" th:object="${memberModel}">
+				
+				<div class="row p-2">
+						<div class="col-4">Member Type</div>
+						<div class="col-2">
+							<select name="type" th:field="*{type}" class="form-control">
+									 <option value="student">Student</option>
+									 <option value="teacher">Teacher</option>
+									 <option value="other">Other</option>
+							</select>
+						</div>
+					</div>
+				
+					<div class="row p-2">
+						<div class="col-4">First Name</div>
+						<div class="col-6">
+							<input type="text" th:field="*{firstName}" class="for-control">
+						</div>
+					</div>
+					<div class="row p-2">
+						<div class="col-4">Last Name</div>
+						<div class="col-6">
+							<input type="text" th:field="*{lastName}" class="for-control">
+						</div>
+					</div>
+					
+					<div class="row p-2">
+						<div class="col-4">Gender</div>
+						<div class="col-6">
+							<input type="text" th:field="*{gender}" class="for-control">
+						</div>
+					</div>
+					
+					<div class="row p-2">
+						<div class="col-4">DOB</div>
+						<div class="col-6">
+							<input type="text" th:field="*{dateOfBirth}" class="for-control">
+						</div>
+					</div>
+					
+					<div class="row p-2">
+						<div class="col-4">Join Date</div>
+						<div class="col-6">
+							<input type="text" th:field="*{joiningDate}" class="for-control">
+						</div>
+					</div>
+					
+					<div class="row p-2">
+						<div class="col-4">Contact</div>
+						<div class="col-6">
+							<input type="number" th:field="*{contact}" class="for-control">
+						</div>
+					</div>
+					
+					<div class="row p-2">
+						<div class="col-4">Email</div>
+						<div class="col-6">
+							<input type="email" th:field="*{email}" class="for-control">
+						</div>
+					</div>
+
+					<div class="row p-2">
+						<div class="col-4">Action</div>
+						<div class="col-6">
+							<input type="submit" value="Update" class="btn btn-success">
+						</div>
+					</div>
+					<input type="hidden" th:field="*{id}">
+				</form>
+			</div>
+			<div class="card-footer bg-warning text-center">copyright-texasBCA@2024</div>
+		</div>
+	</div>
+
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="ISO-8859-1">
+<title>Return List</title>
+</head>
+<body>
+		 <th:block th:insert = "~{navbar.html}"></th:block>
+
+		<div class="container-fluid">
+			<div class="card">
+				<div class="card-header text-center text-white bg-info">
+					<h5>Return Book List</h5>
+				</div>
+
+				<div class="card-body">
+					<table class="table">
+						<thead>
+						<tr>
+							<th>Barrower Name</th>
+							<th>Barrower Type</th>
+							<th>Book Title</th>
+							<th>Book Author</th>
+							<th>Issue Date</th>
+							<th>ExpectedReturn Date</th>
+							<th>Book Status</th>
+							<th>Fined</th>
+							<th>Action</th>
+						</tr>
+						</thead>
+						<tbody>
+						<tr th:each="r:${rList}">
+							<td>[[${r.member.firstName}]]</td>
+							<td>[[${r.member.type}]]</td>
+							<td>[[${r.book.book_title}]]</td>
+							<td>[[${r.book.book_author}]]</td>
+							<td>[[${r.issue_date}]]</td>
+							<td>[[${r.return_date}]]</td>
+							<td>[[${r.bookStatus}]]</td>
+							<td>[[${r.fineAmount}]]</td>
+							<td>
+							<a th:href="@{/return/delete(returnedId=${r.issue_id})}"> <input type ="submit" value = "Delete" class="btn btn-danger"></a>
+							</td>
+						</tr>
+						</tbody>
+					</table>
+
+				</div>
+				<div class="card-footer bg-warning text-center">Copyright-texasBCA@2024</div>
+			</div>
+		</div> 
+</body>
+</html>

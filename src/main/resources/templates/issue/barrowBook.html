@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="ISO-8859-1">
+<title>Barrow Book</title>
+</head>
+<body>
+<body>
+	<th:block th:insert = "~{navbar.html}"></th:block>
+	<div class="container-fluid">
+		<div class="card">
+			<div class="card-header text-center text-while bg-primary">
+				<h5>Barrow Book Form</h5>
+				<!-- <th:block th:if="${session.message}">
+				<p class="text-center fs-6 text-sucess">[[${session}]]</p>
+				<th:block th:text = "${#session.removeAttribute('message')}"></th:block>
+				</th:block> -->
+			</div>
+			<div class="card-body">
+			<form action="/barrowbook" method = "post"> 
+				<div class="row p-2">
+					<div class="col-4">Barrower ID</div>
+					<div class="col-6">
+						<input type="text" name="barrower_id" class="for-control">
+					</div>
+				</div>
+				
+				<div class="row p-2">
+					<div class="col-4">Barrower Name</div>
+					<div class="col-6">
+						<input type="text" name="barrower_name" class="for-control">
+					</div>
+				</div>
+				
+				<div class="row p-2">
+					<div class="col-4">Barrow Book</div>
+					<div class="col-6">
+						<input type="text" name="barrow_book" class="for-control">
+					</div>
+				</div>
+		
+				<div class="row p-2">
+					<div class="col-4">Action</div>
+					<div class="col-6">
+						<input type="submit" value="Barrow" class="btn btn-success">
+					</div>
+				</div>
+			 </form> 
+			</div>
+			<div class="card-footer bg-warning text-center">copyright-texasBCA@2024</div>
+		</div>
+	</div>
+</body>
+</html>

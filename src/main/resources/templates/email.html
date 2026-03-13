@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Library Fine Notification</title>
+</head>
+<body>
+    <p>Dear Student,</p>
+    <p>This is to inform you that you have an outstanding library fine of $<span th:text="${fineAmount}"></span>.</p>
+    <p>Please settle this fine at your earliest convenience.</p>
+    <p>Thank you,<br>Library Management</p>
+</body>
+</html>

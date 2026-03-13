@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="ISO-8859-1">
+    <title>BookList</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+</head>
+<body>
+    <th:block th:insert="~{navbar.html}"></th:block>
+    
+    <div class="container-fluid mt-4">
+        <div class="card">
+            <div class="card-header text-center text-white bg-info">
+                <h5>Book List</h5>
+            </div>
+            <div class="card-body">
+                <table class="table table-bordered table-hover">
+                   <thead class="thead-light">
+							<tr>
+								<th>Barrower Name</th>
+								<th>Barrower Type</th>
+								<th>Book Title</th>
+								<th>Book Author</th>
+								<th>Issue Date</th>
+								<th>ExpectedReturn Date</th>
+								<th>Book Status</th>
+								<th>Fined</th>
+								<th>Action</th>
+							</tr>
+						</thead>
+                    <tbody>
+							<tr th:each="b:${ilist}">
+								<td>[[${b.member.firstName}]]</td>
+								<td>[[${b.member.type}]]</td>
+								<td>[[${b.book.book_title}]]</td>
+								<td>[[${b.book.book_author}]]</td>
+								<td>[[${b.issue_date}]]</td>
+								<td>[[${b.return_date}]]</td>
+								<td>[[${b.bookStatus}]]</td>
+								<td>[[${b.fineAmount}]]</td>
+								<td>
+								<a th:href="@{/issue/return(issueBookId=${b.book.book_id})}"> <input type ="submit" value = "ReturnBook" class="btn btn-success"></a>
+								</td>
+							</tr>
+						</tbody>
+                </table>
+            </div>
+            <div class="card-footer bg-warning text-center">
+                &copy; TexasBCA 2024
+            </div>
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.3/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</body>
+

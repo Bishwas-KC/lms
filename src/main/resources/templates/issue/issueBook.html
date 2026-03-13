@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="ISO-8859-1">
+<title>Issue Book</title>
+<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+<style>
+    body {
+        background-color: #f8f9fa;
+    }
+    .container-fluid {
+        margin-top: 20px;
+    }
+    .card {
+        border: 1px solid #007bff;
+    }
+    .card-header {
+        background-color: #007bff;
+        color: #fff;
+    }
+    .form-control:focus {
+        border-color: #007bff;
+        box-shadow: 0 0 5px rgba(0, 123, 255, 0.5);
+    }
+    .btn-success {
+        background-color: #28a745;
+        border-color: #28a745;
+    }
+    .btn-success:hover {
+        background-color: #218838;
+        border-color: #1e7e34;
+    }
+</style>
+</head>
+<body>
+    <th:block th:insert="~{navbar.html}"></th:block>
+
+    <div class="container-fluid">
+        <div class="card">
+            <div class="card-header text-center bg-info">
+                <h5>Issue Book</h5>
+            </div>
+            <div>
+                <p class="text-center text-danger">[[${issueError}]]</p>
+            </div>
+            <div class="card-body">
+                <form action="/issuebooks" method="post">
+                    <div class="form-group row">
+                        <label class="col-4 col-form-label">Member</label>
+                        <div class="col-6">
+                            <select name="member" class="form-control">
+                                <option value="">Please choose</option>
+                                <option th:each="m:${member}" th:value="${m.id}">[[${m.firstName}]]</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group row">
+                        <label class="col-4 col-form-label">Book Title</label>
+                        <div class="col-6">
+                            <select id="bookSelect" class="form-control" th:onchange="populateForm('${books}', this.value)">
+                                <option value="">Select a Book</option>
+                                <option th:each="book : ${books}" th:value="${book.book_id}" th:text="${book.book_title}"></option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <input type="hidden" id="booktitle" name="booktitle" readonly>
+
+                    <div class="form-group row">
+                        <label class="col-4 col-form-label">Book ID</label>
+                        <div class="col-6">
+                            <input type="text" id="book_id" name="book" class="form-control" readonly>
+                        </div>
+                    </div>
+
+                    <div class="form-group row">
+                        <label class="col-4 col-form-label">Book Author</label>
+                        <div class="col-6">
+                            <input type="text" id="bookauthor" name="bookauthor" class="form-control" readonly>
+                        </div>
+                    </div>
+
+                    <div class="form-group row">
+                        <label class="col-4 col-form-label">Issue Date</label>
+                        <div class="col-6">
+                            <input type="date" name="issue_date" th:value="${today}" class="form-control" readonly>
+                        </div>
+                    </div>
+
+                    <div class="form-group row">
+                        <label class="col-4 col-form-label">Return Date</label>
+                        <div class="col-6">
+                            <input type="date" name="return_date" class="form-control">
+                        </div>
+                    </div>
+
+                    <div class="form-group row">
+                        <div class="col-4"></div>
+                        <div class="col-6">
+                            <input type="submit" value="Issue Book" class="btn btn-success">
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="card-footer bg-warning text-center">copyright-texasBCA@2024</div>
+        </div>
+    </div>
+
+    <script th:inline="javascript">
+        function populateForm(bookList, selectedBookId) {
+            var books = /*[[${books}]]*/ '';
+            var selectedBook = books.find(function(book) {
+                return book.book_id == selectedBookId;
+            });
+            if (selectedBook) {
+                document.getElementById("book_id").value = selectedBook.book_id;
+                document.getElementById("booktitle").value = selectedBook.book_title;
+                document.getElementById("bookauthor").value = selectedBook.book_author;
+            } else {
+                document.getElementById("book_id").value = "";
+                document.getElementById("booktitle").value = "";
+                document.getElementById("bookauthor").value = "";
+            }
+        }
+    </script>
+</body>
+</html>

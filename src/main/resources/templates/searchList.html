@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="ISO-8859-1">
+<title>searchList</title>
+
+</head>
+<body>
+	<th:block th:insert="~{navbar.html}"></th:block>
+
+	<div class="container-fluid">
+		<div class="card">
+			<div class="card-header text-center text-white bg-info">
+				<h5>Book List</h5>
+			</div>
+
+			<div class="card-body">
+			
+				
+				<form class="search-form" action="/title" method = "post">
+                    <div class="input-group">
+                        <input type="text" class="form-control" placeholder="Search" name = "keyword">
+                        <button type="submit" class="btn btn-primary">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                             <i class="bi bi-search"></i>
+                        </button>
+                    </div>
+                    </form>
+
+				<table class="table">
+					<thead>
+						<tr>
+							<th>Book Title</th>
+							<th>Book Author</th>
+							<th>Book Copies</th>
+							<th>Book Price</th>
+							<th>Action</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr th:each="b:${searchlist}">
+							<td>[[${b.book_title}]]</td>
+							<td>[[${b.book_author}]]</td>
+							<td>[[${b.book_copies}]]</td>
+							<td>[[${b.book_price}]]</td>
+							<td>
+							<a th:href="@{/book/edit(id=${b.book_id})}"> <input type="submit" value="Edit" class="btn btn-success"></a> 
+							<a th:href="@{/book/delete(id=${b.book_id})}"> <input type="submit" value="Delete" class="btn btn-danger"></a></td>
+						</tr>
+					</tbody>
+				</table>
+				<h4 style = "color:red" class="text-center">[[${notFound}]]</h4>
+			</div>
+			<div class="card-footer bg-warning text-center">Copyright-texasBCA@2024</div>
+		</div>
+	</div>
+
+</body>
+</html>

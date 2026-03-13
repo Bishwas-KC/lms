@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html xmlns:th = "https://www.thymeleaf.org">
+<head>
+<meta charset="ISO-8859-1">
+<title>Profile</title>
+</head>
+<body>
+	<th:block th:insert = "~{navbar.html}"></th:block>
+	
+
+	<div class="container-fluid">
+		<div class="card">
+			<div class="card-header text-center text-white bg-info">
+				<h5>User Details</h5>
+			</div>
+			<div class="card-body">
+				<div class="row p-2">
+					<div class="col-4">First Name</div>
+					<div class="col-6">
+					[[${session.validuser.first_name}]]
+					</div>
+				</div>
+				<div class="row p-2">
+					<div class="col-4">UserName</div>
+					<div class="col-6">
+					[[${session.validuser.username}]]
+					</div>
+				</div>
+				<div class="row p-2">
+					<div class="col-4">Role</div>
+					<div class="col-6">
+					[[${session.validuser.role}]]
+					</div>
+				</div>
+				<div class="row p-2">
+					<div class="col-4">Email</div>
+					<div class="col-6">
+					[[${session.validuser.email}]]
+					</div>
+				</div>
+				
+			</div>
+			<div class="card-footer bg-warning text-center">copyright-texasBCA@2024</div>
+		</div>
+	</div>
+
+</body>
+</html>

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Library Dashboard</title>
+    <link rel="stylesheet" th:href="@{/css/bootstrap.min.css}" />
+    <style>
+        .card {
+            margin: 15px 0;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .card-title {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .card-text {
+            font-size: 1.2em;
+            color: #555;
+        }
+
+        .total-books {
+            background-color:yellow;
+            color: green;
+        }
+
+        .total-members {
+            background-color: #d4edda;
+            color: #155724;
+        }
+
+        .total-issued-books {
+            background-color: green;
+            color: #004085;
+        }
+
+        .total-returned-books {
+            background-color: #fff3cd;
+            color: #856404;
+        }
+    </style>
+</head>
+<body>
+    <th:block th:insert="~{navbar.html}"></th:block>
+    <div class="container">
+        <div class="row">
+            <div class="col-md-3">
+                <div class="card total-books">
+                    <div class="card-body">
+                        <h5 class="card-title">Total Books</h5>
+                        <p class="card-text" th:text="${totalBooks}"></p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card total-members">
+                    <div class="card-body">
+                        <h5 class="card-title">Total Members</h5>
+                        <p class="card-text" th:text="${totalMembers}"></p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card total-issued-books">
+                    <div class="card-body">
+                        <h5 class="card-title">Total Issued Books</h5>
+                        <p class="card-text" th:text="${totalIssuedBooks}"></p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card total-returned-books">
+                    <div class="card-body">
+                        <h5 class="card-title">Total Returned Books</h5>
+                        <p class="card-text" th:text="${totalReturnedBooks}"></p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-3">
+                <div class="card total-fined-books">
+                    <div class="card-body">
+                        <h5 class="card-title">Total Fined Books</h5>
+                        <p class="card-text" th:text="${totalFinedBooks}"></p>
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+    </div>
+</body>
+</html>

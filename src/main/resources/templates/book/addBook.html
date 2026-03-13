@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html xmlns:th = "https://www.thymeleaf.org">
+<head>
+<meta charset="ISO-8859-1">
+<title>Add Book</title>
+</head>
+<body>
+	<th:block th:insert = "~{navbar.html}"></th:block>
+	
+
+	<div class="container-fluid">
+		<div class="card">
+			<div class="card-header text-center text-white bg-info">
+				<h5>Book Form</h5>
+				<!-- <th:block th:if="${session.message}">
+				<p class="text-center fs-6 text-sucess">[[${session}]]</p>
+				<th:block th:text = "${#session.removeAttribute('message')}"></th:block>
+				</th:block> -->
+			</div>
+			<div class="card-body">
+					<p class="text-center text-danger">[[${bookMessage}]]</p> <p class="text-center text-success">[[${bookSuccess}]]</p>
+			<form action="/addedbook" method = "post"> 
+				<div class="row p-2">
+					<div class="col-4">Book Title</div>
+					<div class="col-6">
+						<input type="text" name="book_title" class="for-control">
+					</div>
+				</div>
+				
+				<div class="row p-2">
+					<div class="col-4">Book Author</div>
+					<div class="col-6">
+						<input type="text" name="book_author" class="for-control">
+					</div>
+				</div>
+				
+				<div class="row p-2">
+					<div class="col-4">Number of Copies</div>
+					<div class="col-6">
+						<input type="text" name="book_copies" class="for-control">
+					</div>
+				</div>
+				<div class="row p-2">
+					<div class="col-4">Book Price</div>
+					<div class="col-6">
+						<input type="text" name="book_price" class="for-control">
+					</div>
+				</div>
+				<div class="row p-2">
+					<div class="col-4">Action</div>
+					<div class="col-6">
+						<input type="submit" value="Add" class="btn btn-success">
+					</div>
+				</div>
+			 </form> 
+			</div>
+			<div class="card-footer bg-warning text-center">copyright-texasBCA@2024</div>
+		</div>
+	</div>
+
+</body>
+</html>
